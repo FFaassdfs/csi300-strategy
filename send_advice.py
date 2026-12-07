@@ -479,6 +479,10 @@ def build_email_html(mode, signals, holdings, missing=None):
     if repo_note:
         L.append(f'<p>💵 <b>现金管理</b>: {repo_note}</p>')
     L.append(f'<p>💰 当前资金: 现金 ¥{cash:,.0f}, 总资产约 ¥{total_value:,.0f}</p>')
+    if not is_mid:
+        L.append('<p style="color:#d80;font-size:13px;">⚠ <b>持仓对账</b>: 系统持仓以 trades CSV 为准——'
+                 '若近日有实际成交请<b>当日登记</b>（balance 必填），未登记 = 系统看不见该持仓，'
+                 '信号翻空时将无法提醒你卖出</p>')
     L.append('<p style="color:#999;font-size:12px;">' + ('* 午间信号基于上午数据, 下午行情可能变化, 若下午信号转强/转弱, 以收盘邮件为准' if is_mid else '* 收盘信号为当日最终信号, 次日按此执行') + '</p>')
 
     L.append('<hr>')

@@ -244,6 +244,8 @@ def build_morning_html(instructions, signals, holdings, qvix, qratio, missing):
         L.append(f'<p>📊 QVIX={qvix} → 买入按{qratio:.0%}仓位执行</p>')
     L.append('<p style="color:#999;font-size:12px;">本提醒为昨晚收盘邮件指令的重发, 口径一致; '
              '若开盘前有重大消息变化, 以 16:00 收盘邮件为最终确认</p>')
+    L.append('<p style="color:#d80;font-size:13px;">⚠ <b>持仓对账</b>: 系统持仓以 trades CSV 为准——'
+             '若近日有实际成交请<b>当日登记</b>（balance 必填），未登记 = 系统看不见该持仓</p>')
     L.append('<p style="color:#999;font-size:12px;">本邮件由量化策略系统自动发送, 仅供参考, 不构成投资建议</p>')
     return '\n'.join(L)
 
