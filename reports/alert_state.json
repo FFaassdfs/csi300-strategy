@@ -5,7 +5,20 @@
   "159995": 0,
   "512800": 1
  },
- "sell_alerts": {},
+ "sell_alerts": {
+  "510310": 1
+ },
  "buy_alerted": [],
- "open_instructions": []
+ "open_instructions": [
+  {
+   "type": "sell",
+   "code": "510310",
+   "name": "沪深300ETF",
+   "shares": 100,
+   "price": 3.96,
+   "reason": "价格<MA",
+   "critical": false,
+   "count": 1
+  }
+ ]
 }
