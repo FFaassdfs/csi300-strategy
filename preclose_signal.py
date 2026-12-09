@@ -253,6 +253,7 @@ def build_morning_html(instructions, signals, holdings, qvix, qratio, missing):
 def morning_reminder(dry_run=False):
     """开盘执行提醒 (9:00 触发): 昨日收盘信号+当前持仓 → 今日开盘指令 (买卖同权)
     纯本地数据 (昨日收盘已入库), 不依赖实时行情"""
+    log('晨间检查开始 (开盘执行提醒)')   # 入口日志: fetch_qvix等网络调用卡死时可定位
     today = datetime.now().strftime('%Y-%m-%d')
     prices = get_prices_from_history()
     if not prices:
@@ -317,6 +318,8 @@ def main():
     if not force and not in_session(now):
         log('时间窗外, 退出')
         return
+
+    log('盘中检查开始 (实时行情→信号→预告)')   # 入口日志: 网络调用卡死时可定位
 
     quotes = get_realtime_quotes_ft()
     if not quotes:

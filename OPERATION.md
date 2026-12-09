@@ -196,11 +196,14 @@ trades/512800_trades.csv  (银行)
 
 ### 6.2 查看任务状态
 ```powershell
-Get-ScheduledTaskInfo -TaskName "CSI300午间邮件"
+Get-ScheduledTaskInfo -TaskName "CSI300盘中预警"
 ```
 关注 `LastTaskResult`：**0 = 成功**，非0 = 失败
-- `2147946720` = 网络超时
-- `267009` = 仍在运行(可能卡死)
+- `267009` = **正在运行**（正常，脚本含 QVIX 网络调用约 10-40 秒）
+- `2147946720` (0x800710E0) = **已有实例在运行（僵尸卡死）**——2026-12-09 实证：9:00 实例因网络调用挂起（QVIX/DNS 类，无超时概念）卡死 1.5 小时，占住 MultipleInstances 锁，后续触发全被拒。**处理：`Stop-ScheduledTask` + 杀 python 进程后恢复**（旧文档"网络超时"说法有误）
+- 自愈保护（2026-12-09 已设置）：三个任务 **ExecutionTimeLimit=15 分钟**——实例卡死超 15 分钟被任务计划程序自动终止，下个触发点自愈
+- 睡眠/错过保护（2026-12-09 已设置）：WakeToRun + StartWhenAvailable + 电池可运行
+- 遗留待办：Interactive→S4U 改造需管理员 pwsh（执行后不依赖登录状态，关机除外）
 
 ### 6.3 网络超时保护
 所有脚本开头已设置 `socket.setdefaulttimeout(15)`，QVIX等慢请求超时后跳过，不影响邮件发送。

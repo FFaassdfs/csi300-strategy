@@ -1,12 +1,12 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "last_signals": {
   "510310": 0,
   "159995": 0,
-  "512800": 1
+  "512800": 0
  },
  "sell_alerts": {
-  "512800": 2
+  "512800": 1
  },
  "buy_alerted": [],
  "open_instructions": [
@@ -15,20 +15,10 @@
    "code": "512800",
    "name": "银行ETF",
    "shares": 4100,
-   "price": 0.898,
+   "price": 0.9,
    "reason": "价格<MA",
    "critical": true,
    "count": 1
-  },
-  {
-   "type": "sell",
-   "code": "512800",
-   "name": "银行ETF",
-   "shares": 4100,
-   "price": 0.898,
-   "reason": "价格<MA",
-   "critical": true,
-   "count": 2
   }
  ]
 }
