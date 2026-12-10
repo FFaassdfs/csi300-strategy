@@ -6,7 +6,7 @@
   "512800": 0
  },
  "sell_alerts": {
-  "512800": 1
+  "512800": 2
  },
  "buy_alerted": [],
  "open_instructions": [
@@ -19,6 +19,16 @@
    "reason": "价格<MA",
    "critical": true,
    "count": 1
+  },
+  {
+   "type": "sell",
+   "code": "512800",
+   "name": "银行ETF",
+   "shares": 4100,
+   "price": 0.899,
+   "reason": "价格<MA",
+   "critical": true,
+   "count": 2
   }
  ]
 }
